@@ -1,8 +1,8 @@
 // All site copy and media references in one place.
 // Values in [square brackets] are placeholders to be replaced with real content.
 
-export const INSTAGRAM_URL = "https://www.instagram.com/iglooads/";
-export const INSTAGRAM_HANDLE = "@iglooads";
+export const INSTAGRAM_URL = "https://www.instagram.com/iglooads.in/";
+export const INSTAGRAM_HANDLE = "@iglooads.in";
 export const EMAIL = "iglooads.in@gmail.com";
 export const GSTIN = "33JEIPM9440H1Z5";
 
