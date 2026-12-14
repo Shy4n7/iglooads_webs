@@ -20,8 +20,7 @@ export default function Intro() {
             className="intro-step m-0 max-w-[420px] text-[17px] leading-[1.47] text-ink-soft"
             style={{ ["--d" as string]: "0.12s" }}
           >
-            Igloo Ads is a Coimbatore digital marketing and video production company. We make
-            Instagram reels, UGC ads and websites for local brands.
+            Igloo Ads is a Coimbatore digital marketing and video production company.
           </p>
           <div className="intro-step flex flex-wrap gap-3" style={{ ["--d" as string]: "0.24s" }}>
             <a
