@@ -158,7 +158,7 @@ export default function Services() {
                     <div className="svc-body">
                       <div className="svc-body-in">
                         <div className="svc-body-img">
-                          <Image src={s.img} alt="" fill sizes="(max-width: 720px) 90vw, 1px" className="object-cover" style={{ objectPosition: s.pos }} />
+                          <Image src={s.img} alt={s.name} fill sizes="(max-width: 720px) 90vw, 1px" className="object-cover" style={{ objectPosition: s.pos }} />
                         </div>
                         <p className="m-0 text-[15px] leading-[1.47] text-ink-soft">{s.body}</p>
                         <button
