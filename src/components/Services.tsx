@@ -33,7 +33,7 @@ const GROUPS: Group[] = [
     label: "GROW",
     items: [
       { name: "Social media marketing", img: social, pos: "50% 40%", body: "Content, posting and community, handled weekly." },
-      { name: "Influencer marketing", img: influencer, pos: "50% 50%", body: "Local creators who reach the right audience." },
+      { name: "Influencer marketing", img: influencer, pos: "50% 50%", body: "Creators who reach the right audience." },
       { name: "Digital marketing", img: digital, pos: "60% 50%", body: "Paid ads and tracking that turn views into leads." },
     ],
   },
