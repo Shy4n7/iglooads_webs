@@ -11,7 +11,7 @@ const business = {
   logo: `${SITE_URL}/media/icon-192.png`,
   image: `${SITE_URL}/media/igloo-ads-og-1200x630.png`,
   description:
-    "Coimbatore digital marketing and video production company making Instagram reels, UGC ads, brand shoots and websites for local brands.",
+    "Coimbatore digital marketing and video production company making Instagram reels, UGC ads, brand shoots and websites for brands. Founded by Mohammed Suhail.",
   telephone: PHONES.map((p) => p.tel),
   email: EMAIL,
   address: {
@@ -24,6 +24,12 @@ const business = {
     { "@type": "City", name: "Coimbatore" },
     { "@type": "State", name: "Tamil Nadu" },
   ],
+  founder: {
+    "@type": "Person",
+    name: "Mohammed Suhail",
+    jobTitle: "Founder and CEO",
+    sameAs: ["https://www.instagram.com/moh_suhaill/"],
+  },
   sameAs: [INSTAGRAM_URL],
   knowsAbout: [
     "Instagram reels",
