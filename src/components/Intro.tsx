@@ -8,13 +8,13 @@ export default function Intro() {
       className="intro on-light wrap pt-24 pb-20 max-[900px]:pt-8 max-[900px]:pb-14"
     >
       <div className="intro-grid">
-        <h1
+        <h2
           id="intro-title"
           className="headline rv intro-step"
           style={{ fontSize: "clamp(30px, 4vw, 52px)", lineHeight: 1.08, ["--d" as string]: "0s" }}
         >
           Content people watch. Websites that convert.
-        </h1>
+        </h2>
         <div className="rv flex flex-col gap-6">
           <p
             className="intro-step m-0 max-w-[420px] text-[17px] leading-[1.47] text-ink-soft"

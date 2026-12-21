@@ -43,10 +43,10 @@ export default function Hero() {
         <div className="hero-final">
           <div className="wrap hero-word-box flex min-h-[100svh] items-center">
             {/* Hidden behind the wipe until every letter has landed, so it needs no spin. */}
-            {/* The page's h1 is the intro headline; the animated wordmark is the logo. */}
-            <div id="hero-title" role="img" aria-label="Igloo Ads" className="giant hero-word font-bebas">
+            {/* The wordmark is the page's h1, so the brand name leads for search. */}
+            <h1 id="hero-title" aria-label="Igloo Ads" className="giant hero-word font-bebas">
               <SplitLetters lines={WORD} />
-            </div>
+            </h1>
           </div>
         </div>
       </div>

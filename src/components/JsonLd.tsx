@@ -4,9 +4,10 @@ import { SITE_URL } from "@/lib/site";
 /** Tells search engines who Igloo Ads is, where it works and what it offers. */
 const business = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["Organization", "ProfessionalService"],
   "@id": `${SITE_URL}/#business`,
   name: "Igloo Ads",
+  alternateName: ["IGLOOADS", "Igloo Ads Coimbatore", "iglooads"],
   url: SITE_URL,
   logo: `${SITE_URL}/media/icon-192.png`,
   image: `${SITE_URL}/media/igloo-ads-og-1200x630.png`,
@@ -42,11 +43,22 @@ const business = {
   ],
 };
 
+/** Tells Google the site's own name, so results show "Igloo Ads". */
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "Igloo Ads",
+  alternateName: ["IGLOOADS", "iglooads.in"],
+  url: `${SITE_URL}/`,
+  publisher: { "@id": `${SITE_URL}/#business` },
+};
+
 export default function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([business, website]) }}
     />
   );
 }
