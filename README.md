@@ -1,9 +1,24 @@
 # Igloo Ads website
 
-Website for Igloo Ads, an Instagram ads, reels and UGC agency in Coimbatore.
+**The website of Igloo Ads, a digital marketing and video production company in Coimbatore.**
 
-Built with Next.js (App Router), TypeScript and Tailwind CSS. No animation libraries: motion is CSS
-(transitions, keyframes, scroll-driven animations) plus a few small client components.
+[Live site](https://iglooadswebs.vercel.app)
+
+![Intro, brand logos and latest reels](docs/screenshot.png)
+
+## Features
+
+- Opening sequence built like a camera take, with the wordmark shrinking into the header on scroll
+- Reel grid with muted previews and a full-size player with sound
+- Team intro that moves past each person's card as you scroll
+- Enquiry form that needs no server or API key, plus a WhatsApp button
+- Reduced motion support
+
+## Tech stack
+
+Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4. Motion is plain CSS (transitions, keyframes,
+scroll-driven animations) plus a few small client components, with no animation library. ffmpeg and Python
+prepare the videos and photos.
 
 ## Run
 
@@ -178,3 +193,14 @@ All in `src/lib/content.ts` unless noted.
 
 - Results (300K+ views, 3x growth, 6+ brands served): `RESULTS` (`to`, `suffix`, `label`, `line`). The centred numbers count up when the card scrolls into view, with a short line of text under each (`src/components/StatCard.tsx`). Only publish real, verifiable numbers.
 - Intro paragraph under the hero: `src/components/Intro.tsx`
+
+## What I learned
+
+- CSS scroll-driven animations can replace an animation library, but they need a fallback for browsers
+  without `animation-timeline`.
+- A video grid stays light when each reel has a small muted preview, and the full version loads only when opened.
+
+## Rights
+
+All rights reserved. The code, brand, photos and videos are not licensed for reuse. Brand logos belong to
+their owners.
