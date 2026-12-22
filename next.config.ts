@@ -6,6 +6,8 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   ...(staticExport ? { output: "export" as const } : {}),
+  // Server routes are named *.api.ts. A static export has no server, so it skips them.
+  pageExtensions: staticExport ? ["tsx", "ts"] : ["tsx", "ts", "api.ts"],
   experimental: {
     // Inline the (small) stylesheet to avoid a render-blocking request.
     inlineCss: true,

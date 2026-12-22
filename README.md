@@ -73,11 +73,25 @@ The contact section (`src/components/Contact.tsx`) has an enquiry form (name, e-
 organisation, project), a one-tap WhatsApp button for the first phone number, both phone numbers and
 the e-mail address. Phone numbers, e-mail, Instagram and GSTIN live in `src/lib/content.ts`.
 
-The form needs no server or API key: it posts to FormSubmit (formsubmit.co), which forwards each
+The form posts to FormSubmit (formsubmit.co), which forwards each
 enquiry to `EMAIL`. The very first enquiry makes FormSubmit send an activation e-mail to that inbox:
 open it and click the activation link once, after which every enquiry arrives as an e-mail. Send a
 test enquiry from the live site right after deploying to do this. If sending fails, the form asks
 the visitor to try again or use WhatsApp.
+
+### Captcha
+
+The form has a Cloudflare Turnstile check, which is off until its keys are set:
+
+1. Cloudflare dashboard, Turnstile, Add widget. Mode: Managed. Hostnames: `iglooads.in` (this covers
+   `www`) and `iglooadswebs.vercel.app`.
+2. Vercel, Project Settings, Environment Variables, for Production: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
+   (site key) and `TURNSTILE_SECRET` (secret key, marked sensitive). Set both; with only the site key,
+   every enquiry is refused. Never put the secret in the repo.
+3. Redeploy, then send one test enquiry.
+
+For another address, add it to the widget and list every address in `TURNSTILE_HOSTNAMES`, separated
+by commas. The static export has no server to check the token, so leave the keys unset there.
 
 Optional: `NEXT_PUBLIC_SITE_URL` (default `https://iglooads.in`, set in `src/lib/site.ts`) sets the base URL for social share
 metadata.

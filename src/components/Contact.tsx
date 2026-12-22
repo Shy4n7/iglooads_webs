@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ENQUIRY_ENDPOINT } from "@/lib/content";
 import { ENQUIRE_EVENT } from "@/lib/enquire";
+import HumanCheck from "./HumanCheck";
 import VisitingCard from "./VisitingCard";
+
+// Without a key the form works as before, with only the hidden spam trap.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
 
@@ -17,11 +21,14 @@ const FIELDS = [
 /**
  * Enquiry form (name, e-mail, phone, organisation, project) with underlined
  * fields whose labels float up when used, then the studio's visiting card.
- * Enquiries are posted to FormSubmit, which forwards them to EMAIL.
+ * Once the captcha passes, enquiries are posted to FormSubmit, which forwards
+ * them to EMAIL.
  */
 export default function Contact() {
   const [status, setStatus] = useState<Status>({ kind: "idle", text: "" });
   const projectRef = useRef<HTMLTextAreaElement>(null);
+  const [token, setToken] = useState("");
+  const [checkRound, setCheckRound] = useState(0);
 
   // A service picked in What we do lands here as the first line of the
   // project field, replacing an earlier pick but keeping anything typed.
@@ -43,13 +50,27 @@ export default function Contact() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (data._honey) return;
+    // The widget adds its token to the form; it does not belong in the e-mail.
+    delete data["cf-turnstile-response"];
     if (!data.email?.trim() && !data.phone?.trim()) {
       setStatus({ kind: "error", text: "Add an e-mail or a phone number so we can get back to you." });
       (form.elements.namedItem("email") as HTMLInputElement | null)?.focus();
       return;
     }
+    if (TURNSTILE_SITE_KEY && !token) {
+      setStatus({ kind: "error", text: "Finish the quick check above the button, then send. If it does not load, reach us on WhatsApp." });
+      return;
+    }
     setStatus({ kind: "sending", text: "Sending..." });
     try {
+      if (TURNSTILE_SITE_KEY) {
+        const check = await fetch("/api/human-check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+        if (!check.ok) throw new Error("not verified");
+      }
       const res = await fetch(ENQUIRY_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -66,6 +87,9 @@ export default function Contact() {
       setStatus({ kind: "sent", text: "Thanks! Your message is with us. We usually reply within a day." });
     } catch {
       setStatus({ kind: "error", text: "That did not go through. Please try again, or reach us on WhatsApp." });
+    } finally {
+      setToken(""); // a token works once
+      setCheckRound((n) => n + 1);
     }
   };
 
@@ -102,6 +126,7 @@ export default function Contact() {
           {/* Spam trap: people never see or fill this. */}
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <div className="enq-wide flex flex-col items-center gap-4">
+            {TURNSTILE_SITE_KEY && <HumanCheck key={checkRound} siteKey={TURNSTILE_SITE_KEY} onToken={setToken} />}
             <button type="submit" className="enq-send" disabled={status.kind === "sending"}>
               {status.kind === "sending" ? "Sending..." : "Send Message"}
             </button>
