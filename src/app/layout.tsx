@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bebas_Neue, Fraunces, Outfit } from "next/font/google";
+import { Bebas_Neue, Outfit } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import RevealFallback from "@/components/RevealFallback";
 import { SITE_URL } from "@/lib/site";
@@ -7,14 +7,6 @@ import ScrollManager from "@/components/ScrollManager";
 import "./globals.css";
 
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas-neue", display: "swap" });
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton-face", display: "swap", preload: false });
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  axes: ["SOFT"],
-  variable: "--font-fraunces-face",
-  display: "swap",
-  preload: false,
-});
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
@@ -55,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en-IN"
-      className={`${bebas.variable} ${anton.variable} ${fraunces.variable} ${outfit.variable}`}
+      className={`${bebas.variable} ${outfit.variable}`}
     >
       <head>
         {/* Runs before the page paints: always start at the top on load or refresh. */}

@@ -46,8 +46,8 @@ export default function StatCard({ to, suffix, label, line }: Props) {
   }, [to]);
 
   return (
-    <li ref={ref} className="rv lift stat-card rounded-[22px] bg-indigo p-7">
-      <div className="font-anton text-[64px] leading-none text-amber">
+    <li ref={ref} className="stat-card">
+      <div className="stat-num">
         {/* Screen readers hear the final number, not the count. */}
         <span className="sr-only">
           {to}

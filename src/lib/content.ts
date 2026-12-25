@@ -47,19 +47,16 @@ export const reelMedia = (id: string) => ({
 export const STEPS = [
   {
     n: "01",
-    kicker: "TALK",
     title: "Discovery call",
     body: "We learn your brand and your goals.",
   },
   {
     n: "02",
-    kicker: "CREATE",
     title: "Shoot and edit",
     body: "Scripts, a planned shoot and fast edits.",
   },
   {
     n: "03",
-    kicker: "GROW",
     title: "Post and grow",
     body: "We post, track results and refine.",
   },

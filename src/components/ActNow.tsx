@@ -4,8 +4,8 @@ export default function ActNow() {
   return (
     <section aria-label="Call to action" className="wrap pb-[88px]">
       <p
-        className="giant rv font-anton"
-        style={{ fontSize: "clamp(64px, 12.5vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.01em" }}
+        className="giant rv font-bebas"
+        style={{ fontSize: "clamp(72px, 15.5vw, 250px)", lineHeight: 0.88, letterSpacing: "-0.01em" }}
       >
         <span className="sr-only">Stop thinking. Let&apos;s act.</span>
         <SplitLetters

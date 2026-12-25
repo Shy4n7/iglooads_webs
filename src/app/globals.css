@@ -16,9 +16,7 @@
   --color-cream-mute: #a5a7c2;
 
   --font-bebas: var(--font-bebas-neue), "Arial Narrow", sans-serif;
-  --font-anton: var(--font-anton-face), Impact, sans-serif;
   --font-brico: var(--font-outfit), system-ui, sans-serif;
-  --font-fraunces: var(--font-fraunces-face), Georgia, serif;
   --font-poppins: var(--font-outfit), system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -168,8 +166,7 @@
       box-shadow 0.7s var(--ease-out-soft);
   }
   .lift:hover {
-    transform: translateY(-8px) rotate(-0.4deg);
-    box-shadow: 0 24px 50px rgba(40, 43, 74, 0.16);
+    border-color: var(--color-indigo);
   }
   /* Buttons are flat 2D pills: solid colour, no lift, scale or shadow.
      Only the colour changes on hover. See-through buttons are frosted. */
@@ -629,7 +626,6 @@
     height: 12px;
     border-radius: 50%;
     background: var(--color-amber);
-    box-shadow: 0 0 12px rgba(242, 182, 97, 0.8);
     animation:
       rec-blink 0.9s steps(2, jump-none) infinite,
       rec-swell 0.35s var(--ease-out-soft) 1.8s forwards;
@@ -766,9 +762,6 @@
     width: auto;
     display: block;
     transition: transform 0.6s var(--ease-out-soft);
-  }
-  .lg:hover {
-    transform: scale(1.08);
   }
   @keyframes scrollL {
     from {
@@ -997,12 +990,6 @@
   }
 
   /* ---------- Service cards ---------- */
-  .glass {
-    background: rgba(29, 31, 56, 0.62);
-    border: 1px solid rgba(238, 235, 218, 0.25);
-    -webkit-backdrop-filter: blur(22px);
-    backdrop-filter: blur(22px);
-  }
 
   /* ---------- Services: numbered index ----------
      Big rows in three groups. With a mouse, the pointed-at row lights up,
@@ -1050,7 +1037,7 @@
     cursor: pointer;
   }
   .svc-num {
-    font-family: var(--font-anton);
+    font-family: var(--font-bebas);
     font-size: 14px;
     letter-spacing: 0.1em;
     color: var(--color-orange);
@@ -1232,7 +1219,6 @@
     margin-bottom: 8px;
     overflow: hidden;
     border-radius: 18px;
-    box-shadow: 0 24px 50px -28px rgba(29, 31, 56, 0.6);
   }
   .team-member-card img {
     display: block;
@@ -1240,9 +1226,6 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s var(--ease-out-soft);
-  }
-  .team-member:hover .team-member-card img {
-    transform: scale(1.04);
   }
   .team-member-name {
     font-family: var(--font-bebas);
@@ -1294,9 +1277,6 @@
     background: var(--color-amber);
     color: var(--color-indigo);
     transition: transform 0.4s var(--ease-out-soft);
-  }
-  .team-play:hover .team-play-icon {
-    transform: scale(1.1);
   }
   @media (max-width: 900px) {
     .team-grid {
@@ -1790,9 +1770,7 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 6cqw 6.5cqw;
-    background:
-      radial-gradient(70% 90% at 85% 15%, #3b3f6c 0%, transparent 60%),
-      var(--color-deep);
+    background: var(--color-deep);
     color: var(--color-cream);
     transform: translateZ(calc(var(--t) / 2));
   }
@@ -2008,26 +1986,6 @@
   }
 
   /* ---------- How it works ---------- */
-  .process-glow {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    filter: blur(70px);
-  }
-  .process-glow-a {
-    width: 560px;
-    height: 560px;
-    top: -220px;
-    right: -160px;
-    background: radial-gradient(circle, rgba(242, 182, 97, 0.55), rgba(242, 182, 97, 0) 70%);
-  }
-  .process-glow-b {
-    width: 520px;
-    height: 520px;
-    bottom: -240px;
-    left: -180px;
-    background: radial-gradient(circle, rgba(90, 95, 168, 0.75), rgba(90, 95, 168, 0) 70%);
-  }
   .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2037,8 +1995,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 22px;
+    align-items: flex-start;
+    gap: 24px;
   }
   .step-node {
     position: relative;
@@ -2051,21 +2009,18 @@
     border-radius: 50%;
     border: 2px solid var(--color-amber);
     background: var(--color-deep);
-    font-family: var(--font-anton);
+    font-family: var(--font-bebas);
     font-size: 24px;
     line-height: 1;
     color: var(--color-amber);
     transition: box-shadow 0.6s var(--ease-out-soft);
-  }
-  .step:hover .step-node {
-    box-shadow: 0 0 0 8px rgba(242, 182, 97, 0.14);
   }
   /* Connector from this step's circle to the next one. Desktop: horizontal,
      from the right edge of this circle across the gap to the next circle. */
   .step-link {
     position: absolute;
     top: 31px;
-    left: calc(50% + 32px);
+    left: 64px;
     width: calc(100% + 24px - 64px);
     height: 2px;
     background: var(--color-amber);
@@ -2075,29 +2030,8 @@
   }
   .step-card {
     position: relative;
-    overflow: hidden;
     width: 100%;
-    min-height: 190px;
-    border-radius: 24px;
-    padding: 28px 26px 30px;
-  }
-  /* Large outlined step number behind the text. Generated content, so it is
-     decoration rather than readable text. Card content sits above it. */
-  .step-card::before {
-    content: attr(data-n);
-    position: absolute;
-    right: -4px;
-    bottom: -30px;
-    font-family: var(--font-anton);
-    font-size: 140px;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(238, 235, 218, 0.12);
-    pointer-events: none;
-    transition: translate 0.8s var(--ease-out-soft);
-  }
-  .step:hover .step-card::before {
-    translate: -6px -6px;
+    padding-right: 24px;
   }
   .step-card > * {
     position: relative;
@@ -2122,12 +2056,7 @@
       height: auto;
     }
     .step-card {
-      min-height: 0;
-      padding: 22px 20px 24px;
-    }
-    .step-card::before {
-      font-size: 110px;
-      bottom: -24px;
+      padding: 4px 0 24px;
     }
   }
 
@@ -2202,45 +2131,62 @@
     }
   }
 
-  /* ---------- Results: stat cards ---------- */
+  /* ---------- Results: one panel, the largest number leading ---------- */
+  .stat-list {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    border-radius: 22px;
+    background: var(--color-indigo);
+    color: var(--color-cream);
+  }
   .stat-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 200px;
-    text-align: center;
+    justify-content: flex-end;
+    padding: 36px 32px 32px;
+  }
+  .stat-card + .stat-card {
+    border-left: 1px solid rgba(238, 235, 218, 0.16);
+  }
+  .stat-num {
+    font-family: var(--font-bebas);
+    font-size: clamp(64px, 6.4vw, 92px);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-card:first-child .stat-num {
+    font-size: clamp(110px, 13vw, 190px);
+    color: var(--color-amber);
   }
   .stat-label {
+    margin-top: 12px;
     font-family: var(--font-bebas);
-    font-size: 20px;
-    letter-spacing: 0.14em;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-cream);
   }
   .stat-line-text {
-    max-width: 260px;
-    margin: 0;
-    font-size: 14px;
+    margin: 4px 0 0;
+    font-size: 15px;
     line-height: 1.5;
-    text-wrap: balance;
-    color: var(--color-cream-mute);
+    color: var(--color-cream-soft);
   }
-  @media (max-width: 560px) {
-    /* The three numbers stack full width instead of scrolling sideways. */
-    .stat-list.g3 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      overflow: visible;
-      margin: 0;
-      padding: 0;
-    }
-    .stat-list.g3 > * {
-      flex: none;
+  @media (max-width: 720px) {
+    .stat-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .stat-card {
-      min-height: 140px;
+      padding: 24px 20px;
+    }
+    .stat-card:first-child {
+      grid-column: 1 / -1;
+    }
+    .stat-card:nth-child(n + 2) {
+      border-top: 1px solid rgba(238, 235, 218, 0.16);
+    }
+    .stat-card:nth-child(2) {
+      border-left: 0;
     }
   }
 
@@ -2289,7 +2235,6 @@
     }
     .lift:hover,
     .ltr:hover,
-    .lg:hover,
     .cell:has(+ .cell .ltr:hover) .ltr,
     .cell:has(.ltr:hover) + .cell .ltr,
     .cell:has(+ .cell + .cell .ltr:hover) .ltr,
@@ -2307,9 +2252,6 @@
     }
     .lb-sound {
       animation: none;
-    }
-    .step-card::before {
-      transition: none;
     }
     .spin-strip,
     .hero-take,

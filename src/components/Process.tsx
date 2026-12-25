@@ -9,8 +9,6 @@ export default function Process() {
       aria-labelledby="process-title"
       className="process relative overflow-hidden bg-indigo py-[96px]"
     >
-      <div aria-hidden="true" className="process-glow process-glow-a" />
-      <div aria-hidden="true" className="process-glow process-glow-b" />
       <div className="wrap relative">
         <div className="rv mb-14 flex flex-wrap items-end justify-between gap-6 max-[900px]:mb-10">
           <div>
@@ -18,7 +16,7 @@ export default function Process() {
               HOW IT WORKS
             </h2>
             <p className="headline text-cream" style={{ fontSize: "clamp(28px, 3.6vw, 46px)" }}>
-              Three simple steps.
+              A call, a shoot, then we post.
             </p>
           </div>
           <p className="m-0 max-w-[340px] text-[15px] leading-[1.47] text-cream-soft">
@@ -34,14 +32,12 @@ export default function Process() {
               </span>
               {/* Line to the next step's circle. */}
               <span className="step-link" aria-hidden="true" />
-              {/* data-n draws the large outlined number behind the card text. */}
-              <div className="step-card glass lift" data-n={s.n}>
-                <span className="font-bebas text-[15px] tracking-[0.25em] text-amber">{s.kicker}</span>
-                <h3 className="headline mt-2 mb-2 text-2xl text-cream">
+              <div className="step-card">
+                <h3 className="headline m-0 mb-2 text-2xl text-cream">
                   <span className="sr-only">Step {Number(s.n)}: </span>
                   {s.title}
                 </h3>
-                <p className="m-0 max-w-[300px] text-[15px] leading-[1.47] text-cream-soft">{s.body}</p>
+                <p className="m-0 max-w-[300px] text-[17px] leading-[1.47] text-cream-soft">{s.body}</p>
               </div>
             </li>
           ))}

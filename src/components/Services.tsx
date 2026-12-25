@@ -96,7 +96,7 @@ export default function Services() {
             WHAT WE DO
           </h2>
           <p className="headline max-w-[720px]" style={{ fontSize: "clamp(28px, 3.6vw, 46px)" }}>
-            Everything your brand needs to stand out.
+            From the first reel to the website.
           </p>
         </div>
         <p className="m-0 max-w-[280px] text-[15px] leading-[1.47] text-ink-soft">

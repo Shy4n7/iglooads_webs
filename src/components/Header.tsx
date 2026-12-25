@@ -29,8 +29,7 @@ export default function Header() {
 
   return (
     <header
-      className={`site-header on-light border-b border-indigo/10 bg-cream/70 ${shown ? "is-shown" : ""}`}
-      style={{ WebkitBackdropFilter: "blur(14px)", backdropFilter: "blur(14px)" }}
+      className={`site-header on-light border-b border-indigo/10 bg-cream ${shown ? "is-shown" : ""}`}
     >
       <div className="wrap flex h-[68px] items-center justify-between">
         <a
