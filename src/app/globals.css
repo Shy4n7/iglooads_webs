@@ -510,9 +510,10 @@
   }
   .hero-stage {
     position: relative;
-    /* Wipe origin: the REC dot. */
-    --wx: calc(100% - 64px);
-    --wy: 52px;
+    /* Wipe origin: the centre of the REC dot. Keep it exact, or a second
+       dot shows beside the first when the wipe starts. */
+    --wx: calc(100% - 94px);
+    --wy: 55px;
   }
   .hero-take {
     position: relative;
@@ -661,8 +662,8 @@
   }
   @media (max-width: 600px) {
     .hero-stage {
-      --wx: calc(100% - 46px);
-      --wy: 42px;
+      --wx: calc(100% - 74px);
+      --wy: 40px;
     }
     .viewfinder {
       inset: 14px;
