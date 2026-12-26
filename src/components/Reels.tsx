@@ -205,7 +205,7 @@ export default function Reels() {
             More on {INSTAGRAM_HANDLE} <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
-        <div className="g6">
+        <div className="reel-row">
           {REELS.map((r, i) => (
             <ReelCard key={r.id} index={i} paused={visible} reduced={reduced} onOpen={open} />
           ))}
