@@ -150,8 +150,9 @@ export default function HeroMorph() {
         // held in place, so it keeps its distance from the intro below.
         const rise = p * height * PHONE_FADE * PHONE_RISE;
         transform = `translate3d(0, ${(-rise).toFixed(1)}px, 0)`;
-        opacity = (1 - smooth(0, 1, p)).toFixed(3);
-        logo.style.opacity = smooth(0.4, 1, p).toFixed(3);
+        // One name at a time: it is gone before the header logo comes in.
+        opacity = (1 - smooth(0, 0.65, p)).toFixed(3);
+        logo.style.opacity = smooth(0.65, 1, p).toFixed(3);
       } else {
         // Desktop: a slow-in glide all the way into the header logo, fading
         // as it lands.
@@ -163,7 +164,9 @@ export default function HeroMorph() {
         opacity = (1 - smooth(0.8, 1, p)).toFixed(3);
         logo.style.opacity = smooth(0.85, 1, p).toFixed(3);
       }
-      const visibility = p >= 1 ? "hidden" : "visible";
+      // Never "visible": that would show the dark take's copy again after
+      // the opening has switched it off.
+      const visibility = p >= 1 ? "hidden" : "";
       words.forEach((el) => {
         el.style.willChange = "transform, opacity";
         el.style.transform = transform;
