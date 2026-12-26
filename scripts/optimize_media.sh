@@ -28,7 +28,7 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg is required" >&2; exit 1; }
 mkdir -p "$OUT"
 
 # Videos shown as reels (portrait 9:16).
-REELS=(IMG_7724 IMG_7725 IMG_7728 IMG_7729 IMG_7730 IMG_7733)
+REELS=(IMG_7724 IMG_7725 IMG_7728 IMG_7729 IMG_7730 IMG_7733 bioresonance)
 
 need() { [[ $FORCE == 1 || ! -s "$1" ]]; }
 

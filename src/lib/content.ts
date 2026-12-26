@@ -36,6 +36,11 @@ export const REELS: Reel[] = [
   { id: "IMG_7729", client: "Royal Enfield Pollachi", instagram: "https://www.instagram.com/royalenfieldpollachi/" },
   { id: "IMG_7730", client: "Aura Contrivers", instagram: "https://www.instagram.com/aura_contrivers/" },
   { id: "IMG_7733", client: "Havells India", instagram: "https://www.instagram.com/havells__india/" },
+  {
+    id: "bioresonance",
+    client: "Bioresonance Wellness Centre",
+    instagram: "https://www.instagram.com/bioresonance_wellness_centre/",
+  },
 ];
 
 export const reelMedia = (id: string) => ({
