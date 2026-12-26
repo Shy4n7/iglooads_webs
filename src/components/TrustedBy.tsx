@@ -1,18 +1,28 @@
 import Image, { type StaticImageData } from "next/image";
-import audi from "../../assets/logos/wall/audi.png";
+import audiCoimbatore from "../../assets/logos/wall/audi-coimbatore.png";
+import audiMadurai from "../../assets/logos/wall/audi-madurai.png";
 import aura from "../../assets/logos/wall/aura.png";
+import bioresonance from "../../assets/logos/wall/bioresonance.png";
 import havells from "../../assets/logos/wall/havells.png";
 import hyundai from "../../assets/logos/wall/hyundai.png";
 import kia from "../../assets/logos/wall/kia.png";
 import nisarga from "../../assets/logos/wall/nisarga-avenue.png";
 import royalEnfield from "../../assets/logos/wall/royal-enfield.png";
 
-// Display heights in CSS px. Source files are 2x.
-const LOGOS: { alt: string; src: StaticImageData; h: number }[] = [
-  { alt: "Audi Coimbatore", src: audi, h: 50 },
+// Display heights in CSS px. Source files are 2x or larger.
+// name: set beside marks that do not spell out the brand, one entry per line.
+const LOGOS: { alt: string; src: StaticImageData; h: number; name?: string[] }[] = [
+  { alt: "Audi Coimbatore", src: audiCoimbatore, h: 64 },
   { alt: "Aura", src: aura, h: 59 },
+  {
+    alt: "The Bioresonance Naturopathy Wellness Centre",
+    src: bioresonance,
+    h: 76,
+    name: ["The Bioresonance Naturopathy", "Wellness Centre"],
+  },
   { alt: "Havells", src: havells, h: 36 },
   { alt: "Hyundai", src: hyundai, h: 64 },
+  { alt: "Audi Madurai", src: audiMadurai, h: 64 },
   { alt: "Kia", src: kia, h: 41 },
   { alt: "Nisarga Avenue III", src: nisarga, h: 60 },
   { alt: "Royal Enfield", src: royalEnfield, h: 60 },
@@ -20,17 +30,33 @@ const LOGOS: { alt: string; src: StaticImageData; h: number }[] = [
 
 function Logo({ l, dup }: { l: (typeof LOGOS)[number]; dup?: boolean }) {
   const w = Math.round((l.h * l.src.width) / l.src.height);
+  const img = (
+    <Image
+      className={l.name ? "lg-mark" : "lg"}
+      src={l.src}
+      alt={dup || l.name ? "" : l.alt}
+      width={w}
+      height={l.h}
+      style={{ height: l.h, width: w }}
+      loading="lazy"
+    />
+  );
   return (
     <li className={`m-0 list-none ${dup ? "lg-dup" : ""}`} aria-hidden={dup || undefined}>
-      <Image
-        className="lg"
-        src={l.src}
-        alt={dup ? "" : l.alt}
-        width={w}
-        height={l.h}
-        style={{ height: l.h, width: w }}
-        loading="lazy"
-      />
+      {l.name ? (
+        <span className="lg lg-named">
+          {img}
+          <span>
+            {l.name.map((line) => (
+              <span key={line} className="block">
+                {line}{" "}
+              </span>
+            ))}
+          </span>
+        </span>
+      ) : (
+        img
+      )}
     </li>
   );
 }
