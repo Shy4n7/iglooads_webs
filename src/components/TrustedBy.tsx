@@ -69,7 +69,7 @@ export default function TrustedBy() {
           TRUSTED BY
         </h2>
         <p className="headline mb-10 max-w-[640px]" style={{ fontSize: "clamp(28px, 3.6vw, 46px)" }}>
-          Brands that already stopped the scroll with us.
+          Brands we have worked with.
         </p>
       </div>
       <div className="marq">
